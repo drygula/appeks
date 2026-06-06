@@ -1,0 +1,68 @@
+@use 'inc/vars';
+
+@function rem($value) {
+	$remValue: (calc($value / vars.$rootFontSize)) + rem;
+	@return $remValue;
+}
+
+//convert px to em
+@function em($value, $const) {
+	$emValue: (calc($value / $const)) + em;
+	@return $emValue;
+}
+
+//find percent
+@function percent($value, $const) {
+	$percent: '%';
+	$percentValue: (calc($value / $const) * 100) #{$percent};
+	@return $percentValue;
+}
+
+//convert px to em
+@function vw($value) {
+	$vwValue: (calc($value / vars.$maxWidth) * 100) + vw;
+	@return $vwValue;
+}
+
+@function vw-m($value) {
+	$vwValue: (calc($value / vars.$mobWidth) * 100) + vw;
+	@return $vwValue;
+}
+
+//media queries
+@mixin mq-desktop {
+	@media screen and (min-width: 1024px) {
+		@content;
+	}
+}
+
+@mixin mq-tablet {
+	@media screen and (max-width: 1024px) {
+		@content;
+	}
+}
+
+@mixin mq-mobile {
+	@media screen and (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin mq-mobile-invert {
+	@media screen and (min-width: 768px) {
+		@content;
+	}
+}
+
+// directions
+@mixin ltr {
+	html:not([dir]) &,
+	html[dir='ltr'] & {
+		@content;
+	}
+}
+@mixin rtl {
+	html[dir='rtl'] & {
+		@content;
+	}
+}

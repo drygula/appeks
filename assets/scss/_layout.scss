@@ -1,0 +1,51 @@
+@use 'inc/vars';
+@use 'inc/mixins';
+
+html {
+	font-size: mixins.vw(16);
+	scroll-behavior: smooth;
+	@include mixins.mq-tablet {
+		font-size: mixins.vw(32);
+	}
+	@include mixins.mq-mobile {
+		font-size: mixins.vw-m(16);
+	}
+}
+
+body {
+	min-height: 100%;
+	background-color: vars.$colorBackground;
+	color: vars.$colorText;
+	font-size: mixins.rem(18);
+	font-family: vars.$fontFamily;
+	overflow-y: overlay;
+	display: flex;
+	flex-direction: column;
+	&._fixed {
+		overflow: hidden;
+		overflow-y: hidden;
+	}
+	@include mixins.mq-mobile {
+		font-size: mixins.rem(32);
+	}
+	&::-webkit-scrollbar {
+		width: 8px;
+	}
+	&::-webkit-scrollbar-track {
+		background-color: rgba(vars.$colorBackground, 0.1);
+	}
+	&::-webkit-scrollbar-thumb {
+		background-color: rgba(vars.$colorText, 0.8);
+	}
+	::selection {
+		background-color: vars.$colorPrimary;
+		color: vars.$colorBackground;
+	}
+}
+
+.container {
+	// max-width: $containerMaxWidth;
+	max-width: mixins.rem(1600);
+	width: vars.$containerWidth;
+	margin: 0 auto;
+}
